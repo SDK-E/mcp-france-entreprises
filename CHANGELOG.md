@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- HTTP calls now use [ky](https://github.com/sindresorhus/ky) (timeout, retries that honour Retry-After) and [p-throttle](https://github.com/sindresorhus/p-throttle) (rate limit) instead of custom code.
+- Settings are validated with zod; an invalid value now stops the server with a clear message instead of being ignored.
+- Requires Node.js 24 or later; CI runs on the two latest LTS lines. Dependencies updated to their latest versions (zod 4, ESLint 10, TypeScript 6).
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
