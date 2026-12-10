@@ -32,9 +32,9 @@ const company = {
 };
 
 function mockFetch(calls) {
-  return async (url) => {
-    calls.push(String(url));
-    const u = new URL(url);
+  return async (request) => {
+    calls.push(request.url);
+    const u = new URL(request.url);
     if (u.pathname.endsWith("/records")) {
       return Response.json({
         total_count: 1,
@@ -147,14 +147,14 @@ test("JsonClient retries once on 429", async () => {
     ++n === 1
       ? new Response("slow down", { status: 429, headers: { "retry-after": "0" } })
       : Response.json({ ok: true });
-  const c = new JsonClient("https://x.test", { userAgent: "t", timeoutMs: 1000, maxPerSecond: 100 }, f, async () => {});
+  const c = new JsonClient("https://x.test", { userAgent: "t", timeoutMs: 1000, maxPerSecond: 100 }, f);
   assert.deepEqual(await c.get("/a", {}), { ok: true });
   assert.equal(n, 2);
 });
 
 test("JsonClient surfaces API errors", async () => {
   const f = async () => new Response("bad", { status: 400 });
-  const c = new JsonClient("https://x.test", { userAgent: "t", timeoutMs: 1000, maxPerSecond: 100 }, f, async () => {});
+  const c = new JsonClient("https://x.test", { userAgent: "t", timeoutMs: 1000, maxPerSecond: 100 }, f);
   await assert.rejects(c.get("/a", {}), /answered 400/);
 });
 
@@ -176,4 +176,11 @@ test("summarise handles judgments, creations and removals", async () => {
     }),
     /^Redressement · judgment date 2026-12-07 · x+\.\.\.$/,
   );
+});
+
+test("loadConfig reads overrides and rejects invalid values", () => {
+  assert.equal(loadConfig({ FR_TIMEOUT_MS: "2000" }).timeoutMs, 2000);
+  assert.equal(loadConfig({}).maxPerSecond, 5);
+  assert.throws(() => loadConfig({ FR_MAX_PER_SECOND: "50" }), /Invalid settings/);
+  assert.throws(() => loadConfig({ FR_SIRENE_BASE_URL: "not a url" }), /Invalid settings/);
 });

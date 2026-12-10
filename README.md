@@ -28,7 +28,7 @@ Example prompts:
 
 ## Install
 
-Requires Node.js 20 or later.
+Requires Node.js 24 or later (the latest LTS is recommended).
 
 ### From npm
 
@@ -72,13 +72,13 @@ claude mcp add france-entreprises -- npx -y @sdk-e/mcp-france-entreprises
 
 All optional, through environment variables:
 
-| Variable             | Default                                                |
-| -------------------- | ------------------------------------------------------ |
-| `FR_SIRENE_BASE_URL` | `https://recherche-entreprises.api.gouv.fr`            |
-| `FR_BODACC_BASE_URL` | BODACC `annonces-commerciales` dataset on opendatasoft |
-| `FR_MAX_PER_SECOND`  | `5` (the register API allows 7 calls per second)       |
-| `FR_TIMEOUT_MS`      | `15000`                                                |
-| `FR_USER_AGENT`      | `mcp-france-entreprises/0.1`                           |
+| Variable             | Default                                                 |
+| -------------------- | ------------------------------------------------------- |
+| `FR_SIRENE_BASE_URL` | `https://recherche-entreprises.api.gouv.fr`             |
+| `FR_BODACC_BASE_URL` | BODACC `annonces-commerciales` dataset on opendatasoft  |
+| `FR_MAX_PER_SECOND`  | `5`, from 1 to 7 (the register API allows 7 per second) |
+| `FR_TIMEOUT_MS`      | `15000`                                                 |
+| `FR_USER_AGENT`      | `mcp-france-entreprises (+repository URL)`              |
 
 ## Good to know
 

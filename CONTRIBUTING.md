@@ -9,7 +9,7 @@ Thanks for helping. Issues and pull requests are welcome.
 
 ## Setup
 
-Node.js 20 or later.
+Node.js 24 or later (latest LTS recommended).
 
 ```bash
 npm ci

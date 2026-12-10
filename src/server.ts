@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { loadConfig, type Config } from "./config.js";
-import { JsonClient } from "./http.js";
+import { JsonClient, type FetchFn } from "./http.js";
 import { SireneApi, HEADCOUNT_BANDS } from "./sirene.js";
 import { BodaccApi, BODACC_FAMILIES } from "./bodacc.js";
 
@@ -20,7 +20,7 @@ export interface Deps {
   bodacc: BodaccApi;
 }
 
-export function makeDeps(cfg: Config = loadConfig(), fetchFn: typeof fetch = fetch): Deps {
+export function makeDeps(cfg: Config = loadConfig(), fetchFn?: FetchFn): Deps {
   return {
     sirene: new SireneApi(new JsonClient(cfg.sireneBaseUrl, cfg, fetchFn)),
     bodacc: new BodaccApi(new JsonClient(cfg.bodaccBaseUrl, cfg, fetchFn)),
