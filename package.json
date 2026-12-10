@@ -1,0 +1,67 @@
+{
+  "name": "@sdk-e/mcp-france-entreprises",
+  "version": "0.1.0",
+  "description": "MCP server for French company data: search the official company register (Recherche d'entreprises API) and read BODACC legal announcements. No API key needed.",
+  "license": "MIT",
+  "author": "SDK Enterprises <hello@sdk.enterprises> (https://sdk.enterprises)",
+  "type": "module",
+  "bin": {
+    "mcp-france-entreprises": "dist/index.js"
+  },
+  "main": "dist/server.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test test/*.test.js",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "prepublishOnly": "npm run check",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "sirene",
+    "siren",
+    "bodacc",
+    "france",
+    "companies",
+    "claude"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SDK-E/mcp-france-entreprises.git"
+  },
+  "homepage": "https://github.com/SDK-E/mcp-france-entreprises#readme",
+  "bugs": {
+    "url": "https://github.com/SDK-E/mcp-france-entreprises/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
