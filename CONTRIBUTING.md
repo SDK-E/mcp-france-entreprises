@@ -27,6 +27,6 @@ Tests mock HTTP, so they run offline. If you change a query, also check it once 
 
 ## Releases
 
-Maintainers bump the version in `package.json`, move the **Unreleased** notes in `CHANGELOG.md` under the new version, and push a `vX.Y.Z` tag. The release workflow checks, publishes to npm with provenance and creates the GitHub release.
+Maintainers bump the version in `package.json`, move the **Unreleased** notes in `CHANGELOG.md` under the new version, then publish a GitHub release with a new `vX.Y.Z` tag and those notes. Publishing the release runs the release workflow, which checks the code and publishes the same version to npm with provenance.
 
 By contributing, you agree that your contributions are licensed under the MIT licence.
