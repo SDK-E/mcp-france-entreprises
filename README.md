@@ -28,6 +28,12 @@ Example prompts:
 
 ## Install
 
+### Use the public endpoint (nothing to install)
+
+SDK Enterprises runs a public instance at **`https://mcp-france.sdk.enterprises/mcp`** (Streamable HTTP, no sign-in). Add it as a custom connector in Claude (Settings, Connectors, Add custom connector) or any client that accepts a remote MCP URL. See [PRIVACY.md](PRIVACY.md) for what it logs.
+
+### Run it yourself
+
 Requires Node.js 24 or later (the latest LTS is recommended).
 
 ### From npm
@@ -68,7 +74,7 @@ From source, use `"command": "node"` and `"args": ["/absolute/path/to/mcp-france
 claude mcp add france-entreprises -- npx -y @sdk-e/mcp-france-entreprises
 ```
 
-### Hosted (Streamable HTTP)
+### Host your own (Streamable HTTP)
 
 The same server can run as a remote MCP server, for example behind a reverse proxy, so that Claude, ChatGPT and other clients connect by URL. It runs statelessly at `/mcp` and answers `GET /healthz`.
 
@@ -99,6 +105,7 @@ All optional, through environment variables:
 - The register API leaves out companies that opted out of publication. For bulk work, use the Sirene dataset instead.
 - Directors' names are public register data. Use them in line with the GDPR and the sources' terms ([data.gouv.fr terms](https://www.data.gouv.fr/pages/legal/cgu)); don't build marketing lists of private individuals from them.
 - The server only reads. It never writes anywhere.
+- The public endpoint shares the sources' rate limits between all its users. For heavy use, run your own copy.
 
 ## Development
 
