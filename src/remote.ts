@@ -1,4 +1,5 @@
 import type { Server } from "node:http";
+import express from "express";
 import { createMcpExpressApp } from "@modelcontextprotocol/sdk/server/express.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import type { Config } from "./config.js";
@@ -18,13 +19,18 @@ const methodNotAllowed = {
  * limits) are shared through `deps`. GET /healthz answers for load balancers.
  */
 export function createHttpApp(deps: Deps, { httpHost, allowedHosts }: HttpOptions) {
-  const app = createMcpExpressApp({ host: httpHost, allowedHosts });
+  const app = express();
 
+  // Before the Host header check: platform health checks call localhost or the container
+  // address, which are not among the public host names the MCP endpoint accepts.
   app.get("/healthz", (_req, res) => {
     res.json({ status: "ok" });
   });
 
-  app.post("/mcp", async (req, res) => {
+  const mcp = createMcpExpressApp({ host: httpHost, allowedHosts });
+  app.use(mcp);
+
+  mcp.post("/mcp", async (req, res) => {
     const server = createServer(deps);
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => {
@@ -42,7 +48,7 @@ export function createHttpApp(deps: Deps, { httpHost, allowedHosts }: HttpOption
     }
   });
 
-  app.all("/mcp", (_req, res) => {
+  mcp.all("/mcp", (_req, res) => {
     res.status(405).set("Allow", "POST").json(methodNotAllowed);
   });
 

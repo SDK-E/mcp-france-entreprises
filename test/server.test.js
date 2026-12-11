@@ -221,3 +221,12 @@ test("serves the tools over Streamable HTTP", async (t) => {
   });
   assert.equal(foreign, 403);
 });
+
+test("answers health checks from any host when host names are restricted", async (t) => {
+  const deps = makeDeps(loadConfig({}), mockFetch([]));
+  const http = await listen(deps, { httpHost: "127.0.0.1", httpPort: 0, allowedHosts: ["mcp.example.com"] });
+  t.after(() => http.close());
+  const base = `http://127.0.0.1:${http.address().port}`;
+  assert.equal((await fetch(`${base}/healthz`)).status, 200);
+  assert.equal((await fetch(`${base}/mcp`, { method: "POST" })).status, 403);
+});
