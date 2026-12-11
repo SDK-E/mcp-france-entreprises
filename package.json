@@ -1,6 +1,7 @@
 {
   "name": "@sdk-e/mcp-france-entreprises",
   "version": "0.1.0",
+  "mcpName": "io.github.SDK-E/mcp-france-entreprises",
   "description": "MCP server for French company data: search the official company register (Recherche d'entreprises API) and read BODACC legal announcements. No API key needed.",
   "license": "MIT",
   "author": "SDK Enterprises <hello@sdk.enterprises> (https://sdk.enterprises)",
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",

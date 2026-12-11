@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.SDK-E/mcp-france-entreprises",
+  "title": "France companies (Sirene and BODACC)",
+  "description": "Search the French company register and read BODACC legal announcements. No API key.",
+  "repository": {
+    "url": "https://github.com/SDK-E/mcp-france-entreprises",
+    "source": "github"
+  },
+  "websiteUrl": "https://sdk.enterprises",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@sdk-e/mcp-france-entreprises",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

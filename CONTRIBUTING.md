@@ -27,6 +27,6 @@ Tests mock HTTP, so they run offline. If you change a query, also check it once 
 
 ## Releases
 
-Maintainers bump the version in `package.json`, move the **Unreleased** notes in `CHANGELOG.md` under the new version, then publish a GitHub release with a new `vX.Y.Z` tag and those notes. Publishing the release runs the release workflow, which checks the code and publishes the same version to npm with provenance. Publishing uses npm trusted publishing (GitHub OIDC), so the repository stores no npm token; the package's trusted publisher on npmjs.com must name this repository, `release.yml` and the `npm` environment.
+Maintainers bump the version in `package.json` and `server.json`, move the **Unreleased** notes in `CHANGELOG.md` under the new version, then publish a GitHub release with a new `vX.Y.Z` tag and those notes. Publishing the release runs the release workflow, which checks the code and publishes the same version to npm with provenance. Publishing uses npm trusted publishing (GitHub OIDC), so the repository stores no npm token; the package's trusted publisher on npmjs.com must name this repository, `release.yml` and the `npm` environment. The same release lists the version in the MCP Registry (GitHub OIDC) and pushes the Docker image to `ghcr.io/sdk-e/mcp-france-entreprises`.
 
 By contributing, you agree that your contributions are licensed under the MIT licence.

@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Hosted mode: `MCP_TRANSPORT=http` serves the tools over Streamable HTTP at `/mcp` (stateless, with Host header checks and `GET /healthz`), plus a Docker image on the GitHub container registry.
+- `server.json` and `mcpName`, so each release is listed in the official MCP Registry.
+
 ### Under the hood
 
 - Releases publish to npm through trusted publishing (GitHub OIDC) instead of a stored npm token.
