@@ -1,7 +1,6 @@
 # mcp-france-entreprises
 
 [![CI](https://github.com/SDK-E/mcp-france-entreprises/actions/workflows/ci.yml/badge.svg)](https://github.com/SDK-E/mcp-france-entreprises/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/@sdk-e/mcp-france-entreprises)](https://www.npmjs.com/package/@sdk-e/mcp-france-entreprises)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An [MCP](https://modelcontextprotocol.io) server that gives AI assistants (Claude, Cursor, any MCP client) direct access to **official French company data**. No API key, no account: it uses two free public sources.
@@ -34,17 +33,15 @@ Example prompts:
 
 SDK Enterprises runs a public instance at **`https://mcp-france.sdk.enterprises/mcp`** (Streamable HTTP, no sign-in). In Claude, connect it from the [connector directory](https://claude.ai/directory/france-companies) in one click. In other clients, add the URL wherever they accept a remote MCP server. See [PRIVACY.md](PRIVACY.md) for what it logs.
 
+In Claude Code:
+
+```bash
+claude mcp add --transport http france-entreprises https://mcp-france.sdk.enterprises/mcp
+```
+
 ### Run it yourself
 
 Requires Node.js 24 or later (the latest LTS is recommended).
-
-### From npm
-
-```bash
-npx -y @sdk-e/mcp-france-entreprises
-```
-
-### From source
 
 ```bash
 git clone https://github.com/SDK-E/mcp-france-entreprises.git
@@ -61,30 +58,33 @@ Add to `claude_desktop_config.json`:
 {
   "mcpServers": {
     "france-entreprises": {
-      "command": "npx",
-      "args": ["-y", "@sdk-e/mcp-france-entreprises"]
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-france-entreprises/dist/index.js"]
     }
   }
 }
 ```
 
-From source, use `"command": "node"` and `"args": ["/absolute/path/to/mcp-france-entreprises/dist/index.js"]`.
-
 ### Claude Code
 
 ```bash
-claude mcp add france-entreprises -- npx -y @sdk-e/mcp-france-entreprises
+claude mcp add france-entreprises -- node /absolute/path/to/mcp-france-entreprises/dist/index.js
 ```
+
+### From npm (coming soon)
+
+The npm package `@sdk-e/mcp-france-entreprises` is not published yet. Once it is, `npx -y @sdk-e/mcp-france-entreprises` will replace the `node /absolute/path/...` commands above.
 
 ### Host your own (Streamable HTTP)
 
-The same server can run as a remote MCP server, for example behind a reverse proxy, so that Claude, ChatGPT and other clients connect by URL. It runs statelessly at `/mcp` and answers `GET /healthz`.
+The server can run as a remote MCP server, for example behind a reverse proxy, so that Claude, ChatGPT and other clients connect by URL. It runs statelessly at `/mcp` and answers `GET /healthz`. From the cloned repository:
 
 ```bash
-docker run -p 3000:3000 -e MCP_ALLOWED_HOSTS=mcp.example.com ghcr.io/sdk-e/mcp-france-entreprises
+docker build -t mcp-france-entreprises .
+docker run -p 3000:3000 -e MCP_ALLOWED_HOSTS=mcp.example.com mcp-france-entreprises
 ```
 
-Without Docker: `MCP_TRANSPORT=http MCP_HTTP_HOST=0.0.0.0 MCP_ALLOWED_HOSTS=mcp.example.com npx -y @sdk-e/mcp-france-entreprises`.
+Without Docker: `MCP_TRANSPORT=http MCP_HTTP_HOST=0.0.0.0 MCP_ALLOWED_HOSTS=mcp.example.com node dist/index.js`.
 
 ## Settings
 
