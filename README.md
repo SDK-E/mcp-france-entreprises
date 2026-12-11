@@ -11,6 +11,8 @@ An [MCP](https://modelcontextprotocol.io) server that gives AI assistants (Claud
 
 Made by [SDK Enterprises](https://sdk.enterprises), an AI and software studio in Paris.
 
+Listed in Claude's connector directory: [France companies (Sirene and BODACC)](https://claude.ai/directory/france-companies).
+
 ## Tools
 
 | Tool                    | What it does                                                                                                                                          |
@@ -30,7 +32,7 @@ Example prompts:
 
 ### Use the public endpoint (nothing to install)
 
-SDK Enterprises runs a public instance at **`https://mcp-france.sdk.enterprises/mcp`** (Streamable HTTP, no sign-in). Add it as a custom connector in Claude (Settings, Connectors, Add custom connector) or any client that accepts a remote MCP URL. See [PRIVACY.md](PRIVACY.md) for what it logs.
+SDK Enterprises runs a public instance at **`https://mcp-france.sdk.enterprises/mcp`** (Streamable HTTP, no sign-in). In Claude, connect it from the [connector directory](https://claude.ai/directory/france-companies) in one click. In other clients, add the URL wherever they accept a remote MCP server. See [PRIVACY.md](PRIVACY.md) for what it logs.
 
 ### Run it yourself
 
