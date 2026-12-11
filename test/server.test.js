@@ -95,6 +95,17 @@ test("lists the four tools", async () => {
   ]);
 });
 
+test("every tool is read-only and carries a title for directories", async () => {
+  const client = await connect([]);
+  const { tools } = await client.listTools();
+  for (const t of tools) {
+    assert.equal(t.annotations?.readOnlyHint, true, t.name);
+    assert.equal(t.annotations?.openWorldHint, true, t.name);
+    assert.equal(t.annotations?.title, t.title, t.name);
+    assert.ok(t.title, t.name);
+  }
+});
+
 test("search_companies passes filters and caps per_page at 25", async () => {
   const calls = [];
   const client = await connect(calls);

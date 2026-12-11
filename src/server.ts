@@ -6,6 +6,9 @@ import { JsonClient, type FetchFn } from "./http.js";
 import { SireneApi, HEADCOUNT_BANDS } from "./sirene.js";
 import { BodaccApi, BODACC_FAMILIES } from "./bodacc.js";
 
+/** Every tool only reads public registers: same hints, plus the title directories show. */
+const lookupAnnotations = (title: string) => ({ title, readOnlyHint: true, openWorldHint: true }) as const;
+
 const { version: VERSION } = createRequire(import.meta.url)("../package.json") as { version: string };
 
 function ok(data: unknown) {
@@ -76,7 +79,7 @@ export function createServer(deps: Deps = makeDeps()): McpServer {
         page,
         per_page: perPage,
       },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: lookupAnnotations("Search French companies"),
     },
     async (args) => {
       try {
@@ -94,7 +97,7 @@ export function createServer(deps: Deps = makeDeps()): McpServer {
       description:
         "Full record of one company by SIREN (9 digits) or SIRET (14 digits): status, head office, activity, headcount, finances, labels and directors.",
       inputSchema: { siren: z.string().describe("SIREN or SIRET; spaces are ignored") },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: lookupAnnotations("Get one French company"),
     },
     async ({ siren }) => {
       try {
@@ -121,7 +124,7 @@ export function createServer(deps: Deps = makeDeps()): McpServer {
         page,
         per_page: perPage,
       },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: lookupAnnotations("Find companies near a point"),
     },
     async (args) => {
       try {
@@ -149,7 +152,7 @@ export function createServer(deps: Deps = makeDeps()): McpServer {
           .describe("Only announcements published on or after this date (YYYY-MM-DD)"),
         limit: z.number().int().min(1).max(100).optional().describe("How many, 1-100 (default 10)"),
       },
-      annotations: { readOnlyHint: true, openWorldHint: true },
+      annotations: lookupAnnotations("BODACC announcements for a company"),
     },
     async ({ siren, ...opts }) => {
       try {
