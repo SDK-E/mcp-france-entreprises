@@ -18,13 +18,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          registry-url: https://registry.npmjs.org
           cache: npm
+      - name: Use the latest npm (trusted publishing needs 11.5.1 or later)
+        run: npm install --global npm@latest
       - run: npm ci
       - name: Check the tag matches package.json
         run: test "v$(node -p 'require("./package.json").version')" = "${GITHUB_REF_NAME}"
       - run: npm run check
-      - name: Publish to npm with provenance
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Trusted publishing: npm trusts this workflow through GitHub's OIDC token,
+      # so no npm token is stored anywhere. Provenance is added automatically.
+      - name: Publish to npm
+        run: npm publish --access public

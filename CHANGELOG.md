@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Under the hood
+
+- Releases publish to npm through trusted publishing (GitHub OIDC) instead of a stored npm token.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
