@@ -68,6 +68,16 @@ From source, use `"command": "node"` and `"args": ["/absolute/path/to/mcp-france
 claude mcp add france-entreprises -- npx -y @sdk-e/mcp-france-entreprises
 ```
 
+### Hosted (Streamable HTTP)
+
+The same server can run as a remote MCP server, for example behind a reverse proxy, so that Claude, ChatGPT and other clients connect by URL. It runs statelessly at `/mcp` and answers `GET /healthz`.
+
+```bash
+docker run -p 3000:3000 -e MCP_ALLOWED_HOSTS=mcp.example.com ghcr.io/sdk-e/mcp-france-entreprises
+```
+
+Without Docker: `MCP_TRANSPORT=http MCP_HTTP_HOST=0.0.0.0 MCP_ALLOWED_HOSTS=mcp.example.com npx -y @sdk-e/mcp-france-entreprises`.
+
 ## Settings
 
 All optional, through environment variables:
@@ -79,6 +89,10 @@ All optional, through environment variables:
 | `FR_MAX_PER_SECOND`  | `5`, from 1 to 7 (the register API allows 7 per second) |
 | `FR_TIMEOUT_MS`      | `15000`                                                 |
 | `FR_USER_AGENT`      | `mcp-france-entreprises (+repository URL)`              |
+| `MCP_TRANSPORT`      | `stdio`; `http` serves Streamable HTTP at `/mcp`        |
+| `MCP_HTTP_HOST`      | `127.0.0.1` (`0.0.0.0` in the Docker image)             |
+| `MCP_HTTP_PORT`      | `3000`                                                  |
+| `MCP_ALLOWED_HOSTS`  | Host names accepted in HTTP mode, comma separated       |
 
 ## Good to know
 

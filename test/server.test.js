@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { request } from "node:http";
 import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
@@ -6,6 +7,8 @@ import { createServer, makeDeps } from "../dist/server.js";
 import { loadConfig } from "../dist/config.js";
 import { normaliseSiren, toCompany } from "../dist/sirene.js";
 import { JsonClient } from "../dist/http.js";
+import { listen } from "../dist/remote.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 const company = {
   siren: "850513912",
@@ -183,4 +186,38 @@ test("loadConfig reads overrides and rejects invalid values", () => {
   assert.equal(loadConfig({}).maxPerSecond, 5);
   assert.throws(() => loadConfig({ FR_MAX_PER_SECOND: "50" }), /Invalid settings/);
   assert.throws(() => loadConfig({ FR_SIRENE_BASE_URL: "not a url" }), /Invalid settings/);
+  assert.equal(loadConfig({}).transport, "stdio");
+  assert.deepEqual(loadConfig({ MCP_ALLOWED_HOSTS: "mcp.example.com, localhost" }).allowedHosts, [
+    "mcp.example.com",
+    "localhost",
+  ]);
+  assert.throws(() => loadConfig({ MCP_TRANSPORT: "sse" }), /Invalid settings/);
+});
+
+test("serves the tools over Streamable HTTP", async (t) => {
+  const calls = [];
+  const deps = makeDeps(loadConfig({}), mockFetch(calls));
+  const http = await listen(deps, { httpHost: "127.0.0.1", httpPort: 0 });
+  t.after(() => http.close());
+  const base = `http://127.0.0.1:${http.address().port}`;
+
+  const client = new Client({ name: "test", version: "0" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
+  const { tools } = await client.listTools();
+  assert.equal(tools.length, 4);
+  const result = await client.callTool({ name: "get_company", arguments: { siren: "850513912" } });
+  assert.equal(result.isError, undefined);
+  await client.close();
+
+  assert.equal((await fetch(`${base}/mcp`)).status, 405);
+  assert.deepEqual(await (await fetch(`${base}/healthz`)).json(), { status: "ok" });
+  const foreign = await new Promise((resolve, reject) => {
+    request(`${base}/mcp`, { method: "POST", headers: { host: "evil.example" } }, (res) => {
+      res.resume();
+      resolve(res.statusCode);
+    })
+      .on("error", reject)
+      .end();
+  });
+  assert.equal(foreign, 403);
 });

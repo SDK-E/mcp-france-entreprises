@@ -9,6 +9,11 @@ const envSchema = z.object({
   FR_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
   /** The Recherche d'entreprises API allows 7 requests per second. */
   FR_MAX_PER_SECOND: z.coerce.number().int().min(1).max(7).default(5),
+  MCP_TRANSPORT: z.enum(["stdio", "http"]).default("stdio"),
+  MCP_HTTP_HOST: z.string().min(1).default("127.0.0.1"),
+  MCP_HTTP_PORT: z.coerce.number().int().min(0).max(65535).default(3000),
+  /** Comma-separated host names the HTTP server answers to (DNS rebinding protection). */
+  MCP_ALLOWED_HOSTS: z.string().optional(),
 });
 
 /** Runtime settings. Every value can be overridden by an environment variable. */
@@ -19,6 +24,12 @@ export interface Config {
   timeoutMs: number;
   /** Max requests per second to each API. */
   maxPerSecond: number;
+  /** stdio for local clients, http for a hosted Streamable HTTP server. */
+  transport: "stdio" | "http";
+  httpHost: string;
+  httpPort: number;
+  /** Host names the HTTP server accepts; unset means localhost only when bound to localhost. */
+  allowedHosts?: string[];
 }
 
 /** Reads the settings from the environment; throws a readable error on an invalid value. */
@@ -34,5 +45,11 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     userAgent: e.FR_USER_AGENT,
     timeoutMs: e.FR_TIMEOUT_MS,
     maxPerSecond: e.FR_MAX_PER_SECOND,
+    transport: e.MCP_TRANSPORT,
+    httpHost: e.MCP_HTTP_HOST,
+    httpPort: e.MCP_HTTP_PORT,
+    allowedHosts: e.MCP_ALLOWED_HOSTS?.split(",")
+      .map((h) => h.trim())
+      .filter(Boolean),
   };
 }
