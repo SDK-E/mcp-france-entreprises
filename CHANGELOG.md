@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 - Hosted mode: `MCP_TRANSPORT=http` serves the tools over Streamable HTTP at `/mcp` (stateless, with Host header checks on `/mcp`, and a `GET /healthz` that answers health checks from any host), plus a Docker image on the GitHub container registry.
 - `server.json` and `mcpName`, so each release is listed in the official MCP Registry.
+- Each tool's annotations now carry its title too, as connector directories read it from there.
 - Public endpoint at `https://mcp-france.sdk.enterprises/mcp`, listed under `remotes` in `server.json`, with a [privacy notice](PRIVACY.md).
 
 ### Under the hood
